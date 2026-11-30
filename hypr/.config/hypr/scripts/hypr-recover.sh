@@ -69,6 +69,8 @@ repair() {
   local screens="$1"
   log "repairing $SIG (safe mode, screens were ${screens})"
   load_config || { notify-send -u critical "Hyprland crashed" "Could not load the config; use the Safe Mode dialog."; return; }
+  # safe mode set up the cursor before the config's XCURSOR_THEME existed
+  hc setcursor "$(hc repl 'os.getenv("XCURSOR_THEME")' | tr -d "[:space:]'\"")" "$(hc repl 'os.getenv("XCURSOR_SIZE")' | tr -d "[:space:]'\"")" >/dev/null
   hc eval 'AUTOSTART()' >/dev/null && log "autostart run"
   systemctl --user set-environment "HYPRLAND_INSTANCE_SIGNATURE=$SIG" "WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-1}"
   dbus-update-activation-environment --systemd "HYPRLAND_INSTANCE_SIGNATURE=$SIG" "WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-1}" 2>/dev/null
