@@ -26,6 +26,17 @@ return {
 				"typescript",
 				"python",
 				"java",
+				"javascript",
+				"tsx",
+				"vue",
+				"css",
+				"json",
+				"yaml",
+				"toml",
+				"rust",
+				"fish",
+				"sql",
+				"dockerfile",
 			})
 
 			-- Enable highlighting + indentation for filetypes that have a parser.

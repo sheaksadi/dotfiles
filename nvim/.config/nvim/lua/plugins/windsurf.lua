@@ -1,6 +1,7 @@
 return {
 	{
 		"Exafunction/windsurf.nvim",
+		lazy = true,
 		config = function()
 			local codeium = require("codeium")
 			codeium.setup({
@@ -44,10 +45,17 @@ return {
 				},
 			})
 			codeium.disable()
-			-- Add keybind to toggle Codeium on/off
-			vim.keymap.set("n", "<leader>cd", function()
-				codeium.toggle()
-			end, { desc = "Toggle Codeium" })
 		end,
+		-- Loaded on first use only, so it no longer asks to log in at every start.
+		cmd = "Codeium",
+		keys = {
+			{
+				"<leader>cd",
+				function()
+					require("codeium").toggle()
+				end,
+				desc = "Toggle Codeium",
+			},
+		},
 	},
 }

@@ -133,10 +133,10 @@ return {
 					lazydev = { module = "lazydev.integrations.blink", score_offset = 1 },
 				},
 			},
-			menu = {
-				scrollbar = false,
-			},
 			completion = {
+				menu = {
+					scrollbar = false,
+				},
 				-- 'prefix' will fuzzy match on the text before the cursor
 				-- 'full' will fuzzy match on the text before _and_ after the cursor
 				-- example: 'foo_|_bar' will match 'foo_' for 'prefix' and 'foo__bar' for 'full'
@@ -164,7 +164,7 @@ return {
 			-- the rust implementation via `'prefer_rust_with_warning'`
 			--
 			-- See :h blink-cmp-config-fuzzy for more information
-			fuzzy = { implementation = "lua" },
+			fuzzy = { implementation = "prefer_rust_with_warning" },
 
 			-- Shows a signature help window while you type arguments for a function
 			signature = { enabled = true, window = { border = "rounded", scrollbar = false } },

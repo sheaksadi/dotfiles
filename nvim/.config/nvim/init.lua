@@ -37,6 +37,7 @@ require("lazy").setup({
 require("config.lsp")
 require("config.diognisticsAndHighlight")
 require("config.autocmd")
+require("config.mmix")
 
 require("utils.log").setup()
 require("utils.sync").setup()
