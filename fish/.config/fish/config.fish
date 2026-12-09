@@ -109,7 +109,37 @@ if status is-interactive
     command -q zoxide; and zoxide init --cmd cd fish | source
 
     # Prompt
-    command -q oh-my-posh; and oh-my-posh init fish --config ~/.config/oh-my-posh/themes/M365Princess.omp.json | source
+    if command -q oh-my-posh
+        oh-my-posh init fish --config ~/.config/oh-my-posh/themes/M365Princess.omp.json | source
+
+        # vi mode as a pill before the prompt's ❯, in the theme's colours,
+        # instead of fish's default [N]/[I] in front of the prompt.
+        # oh-my-posh's prompt is cached; only the pill redraws on a mode change.
+        function fish_mode_prompt
+        end
+        # repaint-mode only redraws fish_mode_prompt, so redraw the whole prompt
+        function __vi_pill_repaint --on-variable fish_bind_mode
+            commandline -f repaint
+        end
+        functions -c fish_prompt _omp_fish_prompt
+        function fish_prompt
+            set -l letter I
+            set -l bg 047E84 # teal
+            switch $fish_bind_mode
+                case default
+                    set letter N
+                    set bg DA627D # blush
+                case visual
+                    set letter V
+                    set bg 9A348E # plum
+                case replace replace_one
+                    set letter R
+                    set bg CC3802 # tan
+            end
+            set -l pill (set_color $bg)(set_color -b $bg FFFFFF --bold)$letter(set_color normal)(set_color $bg)(set_color normal)' '
+            _omp_fish_prompt | string collect | string replace -r '(\e\[[0-9;]*m)❯' "$pill\$1❯"
+        end
+    end
 
     # Auto-start herdr (persistent server; attaches). Skip inside herdr or tmux.
     if command -q herdr; and not set -q HERDR_PANE_ID; and not set -q TMUX
