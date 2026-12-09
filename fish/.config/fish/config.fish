@@ -121,6 +121,7 @@ if status is-interactive
         function __vi_pill_repaint --on-variable fish_bind_mode
             commandline -f repaint
         end
+        functions -e _omp_fish_prompt # left over when the config is sourced again
         functions -c fish_prompt _omp_fish_prompt
         function fish_prompt
             set -l letter I
