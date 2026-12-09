@@ -81,7 +81,10 @@ local servers = {
 	vue_ls = {},
 	gopls = {},
 	rust_analyzer = {},
-	tailwindcss = {},
+	tailwindcss = {
+		-- not in markdown, plain js and the like
+		filetypes = { "html", "css", "scss", "vue", "svelte", "astro", "javascriptreact", "typescriptreact" },
+	},
 	jsonls = {},
 	yamlls = {},
 	bashls = {},
@@ -101,7 +104,17 @@ local servers = {
 }
 
 local ensure_installed = vim.tbl_keys(servers or {})
-vim.list_extend(ensure_installed, {})
+-- Formatters and linters (used by conform.nvim) install with the servers.
+-- mason-tool-installer keeps only its last setup() call, so this is the one list.
+vim.list_extend(ensure_installed, {
+	"stylua",
+	"shellcheck",
+	"shfmt",
+	"black",
+	"isort",
+	"google-java-format",
+	"sql-formatter",
+})
 
 for name, opts in pairs(servers) do
 	vim.lsp.config(name, opts)

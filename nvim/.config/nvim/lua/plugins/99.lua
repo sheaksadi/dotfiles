@@ -12,11 +12,14 @@ return {
 			-- logging mechanisms within 99.  This is for more debugging purposes
 			local cwd = vim.uv.cwd()
 			local basename = vim.fs.basename(cwd)
+			vim.fn.mkdir(vim.fn.stdpath("state") .. "/99", "p")
 			_99.setup({
+				-- default is ./tmp in the working directory
+				tmp_dir = vim.fn.stdpath("state") .. "/99",
 				model = "kisski/qwen3.6-35b-a3b",
 				logger = {
-					level = _99.DEBUG,
-					path = "/tmp/" .. basename .. ".99.debug",
+					level = _99.WARN,
+					path = vim.fn.stdpath("state") .. "/99/" .. basename .. ".log",
 					print_on_error = true,
 				},
 

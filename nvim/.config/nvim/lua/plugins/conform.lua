@@ -14,15 +14,7 @@ return {
 	-- },
 
 	config = function()
-		local ensure_installed = {
-			"stylua",
-			"shellcheck",
-			"shfmt",
-			"black",
-			"isort",
-			"google-java-format",
-		}
-		require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
+		-- the formatters install through mason-tool-installer in config/lsp.lua
 
 		require("conform").setup({
 

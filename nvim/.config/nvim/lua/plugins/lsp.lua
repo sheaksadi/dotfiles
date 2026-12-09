@@ -29,8 +29,6 @@ return {
 			-- Allows extra capabilities provided by blink.cmp
 			-- "saghen/blink.cmp",
 		},
-		config = function()
-			local servers = {}
-		end,
+		-- servers are configured and enabled in lua/config/lsp.lua
 	},
 }
