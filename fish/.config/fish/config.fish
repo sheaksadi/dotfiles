@@ -136,8 +136,18 @@ if status is-interactive
                     set letter R
                     set bg CC3802 # tan
             end
+            # Enter redraws the finished prompt without the pill (see the binding below)
+            if set -q __vi_pill_hide
+                set -e __vi_pill_hide
+                _omp_fish_prompt
+                return
+            end
             set -l pill (set_color $bg)(set_color -b $bg FFFFFF --bold)$letter(set_color normal)(set_color $bg)(set_color normal)' '
             _omp_fish_prompt | string collect | string replace -r '(\e\[[0-9;]*m)❯' "$pill\$1❯"
+        end
+        # Only the prompt being typed in shows the pill; old prompts above lose it.
+        for mode in default insert
+            bind -M $mode enter 'set -g __vi_pill_hide 1; commandline -f repaint execute'
         end
     end
 
