@@ -15,12 +15,12 @@ prefix = "ctrl+space"
 # so if it does nothing, the outer terminal consumed it before herdr saw it.
 toggle_sidebar = ["ctrl+s", "prefix+b"]
 
-# Vim-style pane selection (prefix h/j/k/l) + Alt-arrow direct pane switching
+# Vim-style pane selection (prefix h/j/k/l) + Alt-up/down direct pane switching (alt-left/right = fish dir history)
 # (tmux: bind h/j/k/l select-pane and bind -n M-Left/Right/Up/Down select-pane)
-focus_pane_left  = ["prefix+h", "alt+left"]
+focus_pane_left  = ["prefix+h"]
 focus_pane_down  = ["prefix+j", "alt+down"]
 focus_pane_up    = ["prefix+k", "alt+up"]
-focus_pane_right = ["prefix+l", "alt+right"]
+focus_pane_right = ["prefix+l"]
 
 # Switch windows (tabs): Shift-arrows + Alt-Shift-h/l
 # (tmux: bind -n S-Left/S-Right previous/next-window and M-H/M-L)
@@ -60,8 +60,8 @@ height = "90%"
 [[keys.command]]
 key = "prefix+ctrl+z"
 type = "popup"
-command = "nvim ~/.zshrc"
-description = "edit ~/.zshrc"
+command = "nvim ~/.config/fish/config.fish"
+description = "edit fish config"
 width = "80%"
 height = "80%"
 

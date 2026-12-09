@@ -92,6 +92,12 @@ if status is-interactive
     bind -M insert \cy accept-autosuggestion
     bind \cy accept-autosuggestion
 
+    # Alt+Left / Alt+Right: back and forward in directory history, even with text typed
+    for mode in default insert
+        bind -M $mode alt-left 'prevd >/dev/null; commandline -f repaint'
+        bind -M $mode alt-right 'nextd >/dev/null; commandline -f repaint'
+    end
+
     # Ctrl+F: tmux sessionizer
     bind -M insert \cf '~/.config/tmux/tmux-sessionizer.sh; commandline -f repaint'
     bind \cf '~/.config/tmux/tmux-sessionizer.sh; commandline -f repaint'
